@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BUSINESS HUB แหล่งเรียนรู้บริหารธุรกิจ การบัญชี การเงิน การตลาด และผู้ประกอบการ ฟรี">
+<title>BUSINESS HUB | เรียนรู้ธุรกิจได้ทุกที่</title>
+<style>
+:root{--navy:#10243a;--navy2:#183852;--teal:#16a89a;--teal2:#dff6f2;--ink:#1d2b39;--muted:#657586;--bg:#f4f7fa;--line:#e4ebf0;--white:#fff;--shadow:0 12px 34px #10243a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.4px;color:var(--navy);font-size:1.12rem}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.brand small{display:block;color:var(--teal);font-size:.62rem;letter-spacing:1.5px;margin-top:-4px}
+nav{display:flex;gap:6px;align-items:center}nav button{border:0;background:transparent;color:#526272;padding:10px 12px;border-radius:10px;font-weight:650}nav button:hover,nav button.active{background:var(--teal2);color:#087e74}
+.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px}
+.hero{background:linear-gradient(120deg,var(--navy),#1b4560);color:#fff;padding:68px 0 62px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-170px;box-shadow:0 0 0 48px #ffffff08,0 0 0 100px #ffffff06}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.eyebrow{color:#7de1d3;font-weight:750;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2.25rem,6vw,4.2rem);line-height:1.12;margin:14px 0}
+.hero p{color:#d6e4ec;font-size:1.08rem;max-width:640px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--teal);color:#fff}.primary:hover{background:#0d9287}
+.secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff45}
+.section{padding:54px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+.kicker{color:#0b958a;font-size:.75rem;font-weight:800;letter-spacing:1.5px}
+h2{color:var(--navy);font-size:clamp(1.55rem,3vw,2.1rem);margin:4px 0}
+.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow)}
+.icon{width:46px;height:46px;border-radius:13px;background:var(--teal2);color:#087e74;display:grid;place-items:center;font-size:1.35rem;margin-bottom:13px}
+.card h3{margin:0 0 5px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.tag{display:inline-block;background:#edf3f7;color:#526272;border-radius:30px;padding:4px 10px;font-size:.74rem;font-weight:700;margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px}
+.panel h3{color:var(--navy);margin-top:0}
+.lesson-list{display:grid;gap:10px}.lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:13px;border-radius:12px;background:#fff}
+.lesson strong{display:block;color:var(--navy)}.lesson small{color:var(--muted)}
+.text-link{color:#078d83;font-weight:750;border:0;background:none}
+.note{background:#eaf7f5;border-left:4px solid var(--teal);padding:14px 16px;border-radius:9px;color:#315a5b}
+.quizbox{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;max-width:760px}
+.qmeta{color:#078d83;font-weight:800;font-size:.82rem}.question{font-weight:750;color:var(--navy);font-size:1.12rem;margin:8px 0 16px}
+.option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 14px;margin:9px 0;color:var(--ink)}
+.option:hover{border-color:var(--teal)}.option.selected{border-color:var(--teal);background:var(--teal2)}
+.feedback{padding:13px;border-radius:10px;margin-top:14px;display:none}.feedback.show{display:block}.correct{background:#e7f7ed;color:#17643b}.wrong{background:#fff1e9;color:#8b431e}
+footer{background:var(--navy);color:#d8e4eb;padding:32px 0;margin-top:30px}footer strong{color:#fff}footer p{margin:6px 0;color:#b8c9d4;font-size:.9rem}
+.hidden{display:none!important}.page{min-height:55vh}
+@media(max-width:760px){.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 16px;flex-direction:column;align-items:stretch}nav.open{display:flex}nav button{text-align:left}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.hero{padding:52px 0}.section{padding:40px 0}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1120px)}.section-head{align-items:start;flex-direction:column}.hero p{font-size:1rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" onclick="showPage('home');return false"><span class="logo">BH</span><span>BUSINESS HUB<small>LEARN • MANAGE • GROW</small></span></a>
+<button class="menu" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+<nav id="nav">
+<button data-page="home" class="active">หน้าแรก</button><button data-page="lessons">บทเรียน</button><button data-page="notes">สรุปความรู้</button><button data-page="quiz">แบบทดสอบ</button><button data-page="about">เกี่ยวกับโครงการ</button>
+</nav></div></header>
+<main>
+<section id="home" class="page">
+<div class="hero"><div class="wrap hero-inner"><div class="eyebrow">BUSINESS KNOWLEDGE FOR EVERYONE</div>
+<h1>เรียนรู้ธุรกิจ<br>เริ่มต้นได้ที่นี่</h1>
+<p>พื้นที่แบ่งปันความรู้ด้านบริหารธุรกิจ การบัญชี การเงิน และการตลาด เรียนรู้ได้ด้วยตนเอง ฟรี และเข้าถึงได้ทุกที่</p>
+<div class="actions"><button class="btn primary" onclick="showPage('lessons')">เริ่มเรียนรู้ →</button><button class="btn secondary" onclick="showPage('quiz')">ลองทำแบบทดสอบ</button></div></div></div>
+<div class="wrap section"><div class="section-head"><div><div class="kicker">LEARNING CATEGORIES</div><h2>หมวดหมู่การเรียนรู้</h2><p class="sub">พื้นฐานสำคัญสำหรับผู้สนใจธุรกิจ</p></div></div>
+<div class="grid">
+<article class="card"><div class="icon">▦</div><h3>การจัดการ</h3><p>เรียนรู้การวางแผน การจัดองค์กร และการตัดสินใจ</p><span class="tag">Management</span></article>
+<article class="card"><div class="icon">▤</div><h3>การบัญชี</h3><p>รู้จักรายรับ รายจ่าย ต้นทุน และการบันทึกบัญชีเบื้องต้น</p><span class="tag">Accounting</span></article>
+<article class="card"><div class="icon">฿</div><h3>การเงิน</h3><p>วางแผนงบประมาณ การออม และการใช้เงินอย่างเหมาะสม</p><span class="tag">Finance</span></article>
+<article class="card"><div class="icon">◎</div><h3>การตลาด</h3><p>เข้าใจลูกค้า การสร้างคุณค่า และการสื่อสารสินค้า</p><span class="tag">Marketing</span></article>
+<article class="card"><div class="icon">↗</div><h3>ผู้ประกอบการ</h3><p>เริ่มต้นแนวคิดธุรกิจและเรียนรู้การสร้างโมเดลธุรกิจ</p><span class="tag">Entrepreneurship</span></article>
+<article class="card"><div class="icon">✦</div><h3>ทักษะธุรกิจ</h3><p>ฝึกคิดวิเคราะห์ สื่อสาร และแก้ปัญหาในสถานการณ์จริง</p><span class="tag">Business Skills</span></article>
+</div></div></section>
+<section id="lessons" class="page hidden"><div class="wrap section"><div class="kicker">LESSON LIBRARY</div><h2>บทเรียนธุรกิจ</h2><p class="sub">เลือกหัวข้อเพื่ออ่านเนื้อหาเบื้องต้น</p><div class="split" style="margin-top:22px">
+<div class="lesson-list">
+<button class="lesson" onclick="openLesson('management')"><span><strong>01 · ความหมายของการบริหาร</strong><small>Management Fundamentals</small></span>อ่าน →</button>
+<button class="lesson" onclick="openLesson('accounting')"><span><strong>02 · บัญชีรายรับ-รายจ่าย</strong><small>Income & Expense</small></span>อ่าน →</button>
+<button class="lesson" onclick="openLesson('finance')"><span><strong>03 · การวางแผนการเงิน</strong><small>Financial Planning</small></span>อ่าน →</button>
+<button class="lesson" onclick="openLesson('marketing')"><span><strong>04 · ส่วนประสมทางการตลาด</strong><small>Marketing Mix</small></span>อ่าน →</button>
+<button class="lesson" onclick="openLesson('entrepreneur')"><span><strong>05 · แนวคิดผู้ประกอบการ</strong><small>Entrepreneurship</small></span>อ่าน →</button>
+</div><article class="panel" id="lessonDetail"><h3>เลือกบทเรียนที่ต้องการ</h3><p class="sub">เนื้อหาจะปรากฏในพื้นที่นี้</p><div class="note">คำแนะนำ: อ่านเนื้อหาแล้วลองอธิบายด้วยคำพูดของตนเอง เพื่อทบทวนความเข้าใจ</div></article></div></div></section>
+<section id="notes" class="page hidden"><div class="wrap section"><div class="kicker">QUICK NOTES</div><h2>สรุปความรู้</h2><p class="sub">ประเด็นสำคัญแบบอ่านทบทวนได้รวดเร็ว</p><div class="grid" style="margin-top:22px">
+<article class="card"><h3>การบริหาร 4 หน้าที่</h3><p><b>วางแผน</b> กำหนดเป้าหมาย<br><b>จัดองค์กร</b> แบ่งงานและทรัพยากร<br><b>นำ</b> ประสานและจูงใจทีม<br><b>ควบคุม</b> ตรวจสอบผลการทำงาน</p></article>
+<article class="card"><h3>บัญชีพื้นฐาน</h3><p>รายรับ คือ เงินที่ได้รับ<br>รายจ่าย คือ เงินที่จ่ายออก<br>เงินคงเหลือ = รายรับ − รายจ่าย<br>ควรบันทึกอย่างสม่ำเสมอ</p></article>
+<article class="card"><h3>การวางแผนการเงิน</h3><p>กำหนดเป้าหมาย แยกความจำเป็นออกจากความต้องการ จัดสรรเงินออม และทบทวนแผนเป็นระยะ</p></article>
+<article class="card"><h3>Marketing Mix: 4Ps</h3><p>Product — สินค้า<br>Price — ราคา<br>Place — ช่องทางจัดจำหน่าย<br>Promotion — การส่งเสริมการตลาด</p></article>
+<article class="card"><h3>แนวคิดธุรกิจ</h3><p>ระบุปัญหาของลูกค้า เสนอคุณค่า กำหนดกลุ่มเป้าหมาย และคิดวิธีส่งมอบสินค้า/บริการ</p></article>
+<article class="card"><h3>จริยธรรมธุรกิจ</h3><p>ซื่อสัตย์ โปร่งใส รับผิดชอบต่อผู้บริโภค เคารพข้อมูลส่วนบุคคล และคำนึงถึงผลกระทบต่อสังคม</p></article>
+</div></div></section>
+<section id="quiz" class="page hidden"><div class="wrap section"><div class="kicker">KNOWLEDGE CHECK</div><h2>แบบทดสอบความรู้ธุรกิจ</h2><p class="sub">ตอบคำถาม 5 ข้อ แล้วตรวจคะแนนได้ทันที</p><div class="quizbox" style="margin-top:22px"><div id="quizArea"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="btn primary" id="nextBtn" onclick="nextQuestion()">ตรวจคำตอบ</button><button class="btn secondary" id="restartBtn" onclick="restartQuiz()" style="display:none;background:var(--navy);color:#fff">ทำอีกครั้ง</button></div></div></div></section>
+<section id="about" class="page hidden"><div class="wrap section"><div class="kicker">ABOUT THE PROJECT</div><h2>เกี่ยวกับ BUSINESS HUB</h2><div class="panel" style="margin-top:18px"><h3>โครงการแบ่งปันความรู้ด้านบริหารธุรกิจ</h3><p>BUSINESS HUB เป็นเว็บไซต์สื่อการเรียนรู้ที่จัดทำขึ้นเพื่อแบ่งปันความรู้ด้านบริหารธุรกิจให้แก่นักเรียนและบุคคลทั่วไป โดยมุ่งเน้นเนื้อหาพื้นฐานที่นำไปใช้ในชีวิตประจำวันได้</p><h3>วัตถุประสงค์</h3><ul><li>ส่งเสริมโอกาสในการเข้าถึงความรู้โดยไม่มีค่าใช้จ่าย</li><li>สนับสนุนการเรียนรู้ด้วยตนเอง</li><li>เผยแพร่ความรู้ด้านการเงิน การบัญชี การตลาด และการจัดการ</li><li>ใช้เทคโนโลยีสร้างประโยชน์แก่สังคม</li></ul><div class="note">โครงการนี้เป็นสื่อการเรียนรู้เบื้องต้น เนื้อหาควรได้รับการตรวจสอบและพัฒนาเพิ่มเติมก่อนเผยแพร่ในวงกว้าง</div></div></div></section>
+</main>
+<footer><div class="wrap"><strong>BUSINESS HUB</strong><p>Business Knowledge for Everyone · เรียนรู้ธุรกิจได้ทุกที่</p><p>โครงการ CSR เพื่อส่งเสริมการเข้าถึงความรู้ด้านบริหารธุรกิจโดยไม่เสียค่าใช้จ่าย</p><p>© <span id="year"></span> BUSINESS HUB · Educational project</p></div></footer>
+<script>
+const pages=['home','lessons','notes','quiz','about'];
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+const lessons={
+management:['ความหมายของการบริหาร (Management)','การบริหาร คือ กระบวนการทำงานร่วมกับผู้อื่นและใช้ทรัพยากรที่มีอยู่ให้เกิดผลตามเป้าหมายอย่างมีประสิทธิภาพ โดยทั่วไปประกอบด้วย 4 หน้าที่สำคัญ ได้แก่ การวางแผน การจัดองค์กร การนำ และการควบคุม','ตัวอย่าง: หากจัดกิจกรรมโรงเรียน ผู้จัดต้องกำหนดเป้าหมาย แบ่งหน้าที่ ประสานงาน และตรวจสอบว่างานสำเร็จตามแผนหรือไม่'],
+accounting:['บัญชีรายรับ-รายจ่าย (Income & Expense)','การบันทึกรายรับ-รายจ่ายช่วยให้เห็นที่มาของเงินและการใช้จ่าย ควรระบุวันที่ รายการ จำนวนเงิน และหมวดหมู่ให้ชัดเจน','ตัวอย่าง: มีรายรับ 500 บาท และรายจ่าย 350 บาท เงินคงเหลือเท่ากับ 150 บาท การบันทึกอย่างต่อเนื่องช่วยให้วางแผนการใช้เงินได้ดีขึ้น'],
+finance:['การวางแผนการเงิน (Financial Planning)','การวางแผนการเงินเริ่มจากกำหนดเป้าหมาย สำรวจรายรับและรายจ่าย จัดลำดับความจำเป็น และแบ่งเงินออมตามความเหมาะสม ควรทบทวนแผนเมื่อสถานการณ์เปลี่ยนแปลง','ตัวอย่าง: ตั้งเป้าเก็บเงินสำหรับอุปกรณ์การเรียน โดยกำหนดจำนวนเงินและระยะเวลาที่ทำได้จริง'],
+marketing:['ส่วนประสมทางการตลาด (Marketing Mix)','4Ps เป็นกรอบพื้นฐานในการวางแผนการตลาด ได้แก่ Product (สินค้า/บริการ), Price (ราคา), Place (ช่องทางจัดจำหน่าย) และ Promotion (การส่งเสริมการตลาด)','ตัวอย่าง: ร้านเครื่องเขียนต้องเลือกสินค้าที่เหมาะสม ตั้งราคาที่สมเหตุผล เลือกช่องทางขาย และสื่อสารโปรโมชันอย่างตรงไปตรงมา'],
+entrepreneur:['แนวคิดผู้ประกอบการ (Entrepreneurship)','ผู้ประกอบการมองเห็นปัญหาหรือโอกาส แล้วพัฒนาสินค้าหรือบริการเพื่อสร้างคุณค่า ต้องศึกษากลุ่มเป้าหมาย ต้นทุน ความเสี่ยง และความเป็นไปได้ก่อนลงมือ','ตัวอย่าง: สังเกตว่านักเรียนต้องการสรุปบทเรียนที่อ่านง่าย จึงออกแบบสื่อการเรียนรู้ที่ตอบโจทย์และทดลองรับความคิดเห็น']
+};
+function openLesson(k){const x=lessons[k];document.getElementById('lessonDetail').innerHTML=`<h3>${x[0]}</h3><p>${x[1]}</p><div class="note"><b>ตัวอย่างการนำไปใช้</b><br>${x[2]}</div>`;}
+const questions=[
+{q:'หน้าที่ใดของการบริหารที่เกี่ยวข้องกับการกำหนดเป้าหมายล่วงหน้า?',a:['การวางแผน','การควบคุม','การจัดองค์กร','การประเมินผล'],c:0,e:'การวางแผนเป็นการกำหนดเป้าหมายและแนวทางดำเนินงานล่วงหน้า'},
+{q:'ข้อใดหมายถึงรายจ่าย?',a:['เงินที่ได้รับจากการขาย','เงินที่จ่ายเพื่อซื้อสินค้า','เงินออมที่ยังไม่ได้ใช้','ยอดเงินที่ลูกค้าค้างชำระ'],c:1,e:'รายจ่ายคือเงินที่จ่ายออกไปเพื่อสินค้า บริการ หรือค่าใช้จ่ายต่าง ๆ'},
+{q:'Marketing Mix 4Ps ตัว P ที่หมายถึงราคาคือข้อใด?',a:['Product','Place','Price','Promotion'],c:2,e:'Price หมายถึงราคา ซึ่งเป็นหนึ่งในองค์ประกอบของส่วนประสมทางการตลาด'},
+{q:'ข้อใดควรทำก่อนเริ่มต้นธุรกิจ?',a:['ลงทุนทั้งหมดทันที','ศึกษาปัญหาและความต้องการของลูกค้า','ตั้งราคาสูงที่สุด','เลียนแบบคู่แข่งทุกอย่าง'],c:1,e:'การศึกษาลูกค้าช่วยให้เข้าใจความต้องการและประเมินโอกาสของแนวคิดธุรกิจ'},
+{q:'การบันทึกรายรับ-รายจ่ายมีประโยชน์หลักอย่างไร?',a:['ทำให้มีรายรับเพิ่มทันที','ทำให้ไม่ต้องวางแผน','ช่วยให้เห็นพฤติกรรมการใช้เงิน','รับประกันว่าจะไม่เกิดหนี้'],c:2,e:'บันทึกช่วยให้เห็นภาพรวมการใช้เงินและนำข้อมูลไปวางแผนได้'}
+];let qi=0,score=0,selected=-1,locked=false;
+function renderQ(){const q=questions[qi];selected=-1;locked=false;document.getElementById('feedback').className='feedback';document.getElementById('feedback').textContent='';document.getElementById('quizArea').innerHTML=`<div class="qmeta">QUESTION ${qi+1} / ${questions.length}</div><div class="question">${q.q}</div>${q.a.map((a,i)=>`<button class="option" onclick="choose(${i})">${'ABCD'[i]}. ${a}</button>`).join('')}`;document.getElementById('nextBtn').textContent='ตรวจคำตอบ';document.getElementById('restartBtn').style.display='none';}
+function choose(i){if(locked)return;selected=i;document.querySelectorAll('.option').forEach((b,j)=>b.classList.toggle('selected',j===i));}
+function nextQuestion(){if(!locked){if(selected<0){alert('กรุณาเลือกคำตอบก่อน');return;}locked=true;const q=questions[qi],ok=selected===q.c;if(ok)score++;const f=document.getElementById('feedback');f.className='feedback show '+(ok?'correct':'wrong');f.textContent=(ok?'ถูกต้อง! ':'ยังไม่ถูกต้อง ') + q.e;document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('selected')});document.getElementById('nextBtn').textContent=qi===questions.length-1?'ดูผลคะแนน':'ข้อต่อไป';return;}if(qi<questions.length-1){qi++;renderQ();}else{document.getElementById('quizArea').innerHTML=`<h3>ทำแบบทดสอบเสร็จแล้ว</h3><p>คุณได้คะแนน <b>${score} / ${questions.length}</b></p><p>${score>=4?'ยอดเยี่ยม! ทบทวนต่อเพื่อเพิ่มความเข้าใจ':'ลองอ่านสรุปความรู้แล้วกลับมาทำใหม่ได้'}</p>`;document.getElementById('feedback').className='feedback';document.getElementById('nextBtn').style.display='none';document.getElementById('restartBtn').style.display='inline-flex';}}
+function restartQuiz(){qi=0;score=0;document.getElementById('nextBtn').style.display='inline-flex';renderQ();}
+document.getElementById('year').textContent=new Date().getFullYear();renderQ();
+</script>
+</body></html>
